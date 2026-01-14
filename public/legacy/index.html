@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Plan | Nature First OTA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="datepicker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="index-page">
+    <nav id="mainNav">
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="Escape Plan Logo" width="70px"></a>
+        
+        <!-- Desktop Nav -->
+        <div class="nav-menu">
+            <a href="explore.html" class="active">Stays</a>
+            <a href="#">Experiences</a>
+            <a href="#" class="nav-host-btn">Become a host</a>
+            <button class="profile-btn" aria-label="User menu">
+                <i class="fas fa-user-circle"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="hamburger"></span>
+        </button>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-nav-menu">
+            <div class="mobile-nav-links">
+                <a href="explore.html">Stays</a>
+                <a href="#">Experiences</a>
+                <a href="#">Glamping</a>
+                <a href="#">Cabins</a>
+                <a href="#">Mountain Retreats</a>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Become a host</a>
+            </div>
+            <a href="#" class="btn-primary">Sign In</a>
+        </div>
+    </nav>
+
+    <header class="home-header">
+        <div class="header-content">
+            <h1>Plan your Escape</h1>
+            <p>Before Deadline approach you.</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-form">
+                    <div class="form-group location-group">
+                        <label for="location">Where</label>
+                        <input type="text" id="location" placeholder="Search destinations" autocomplete="off">
+                        <div class="location-panel" id="locationPanel" role="listbox" aria-label="Popular destinations">
+                            <div class="location-panel-header">Popular in Jawa Barat</div>
+                            <div class="location-panel-list">
+                                <button class="location-option" data-value="Bandung" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Bandung</div>
+                                        <div class="loc-sub">Kota kreatif & kuliner</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Bogor" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Bogor</div>
+                                        <div class="loc-sub">Kebun raya & pegunungan</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Puncak" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Puncak</div>
+                                        <div class="loc-sub">Villa & udara sejuk</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Lembang" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Lembang</div>
+                                        <div class="loc-sub">Glamping & hutan pinus</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Ciwidey" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Ciwidey</div>
+                                        <div class="loc-sub">Kawah Putih & strawberry</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Sukabumi" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Sukabumi</div>
+                                        <div class="loc-sub">Pantai & arung jeram</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Pangalengan" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Pangalengan</div>
+                                        <div class="loc-sub">Danau & perbukitan</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Garut" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Garut</div>
+                                        <div class="loc-sub">Pemandian air panas</div>
+                                    </span>
+                                </button>
+                                <button class="location-option" data-value="Cianjur" role="option">
+                                    <span class="loc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    <span>
+                                        <div class="loc-name">Cianjur</div>
+                                        <div class="loc-sub">Gunung Gede area</div>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group form-group-dates single-date">
+                        <label for="daterange">Dates</label>
+                        <input type="text" id="daterange" placeholder="Add dates" class="datepicker-input">
+                    </div>
+                    <div class="form-group form-group-guests">
+                        <label for="guests">Who</label>
+                        <input type="text" id="guests" placeholder="Add guests">
+                    </div>
+                    <button class="search-button" onclick="location.href='explore.html'">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <section class="category-section">
+            <div class="category-tabs">
+                <div class="category-tab active">
+                    <i class="fas fa-campground"></i>
+                    <span>Glamping</span>
+                </div>
+                <div class="category-tab">
+                    <i class="fas fa-home"></i>
+                    <span>Cabins</span>
+                </div>
+                <div class="category-tab">
+                    <i class="fas fa-tree"></i>
+                    <span>Treehouse</span>
+                </div>
+                <div class="category-tab">
+                    <i class="fas fa-mountain"></i>
+                    <span>Mountain</span>
+                </div>
+                <div class="category-tab">
+                    <i class="fas fa-water"></i>
+                    <span>Lakeside</span>
+                </div>
+                <div class="category-tab">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>Beach</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="glamping-catalog">
+            <div class="section-header">
+                <h2>Popular Right Now</h2>
+                <a href="explore.html" class="view-all-link">View all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="grid-container">
+                <!-- Card 1 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/ASA/asa1.jpeg" alt="Rancabali, Bandung">
+                        <div class="card-badge new">NEW</div>
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Rancabali, Bandung</h3>
+                        <p>Lakeside glamping with stunning sunrise views.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.200.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.92</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/DC/dc_1.jpeg" alt="Cisarua, Bogor">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Cisarua, Bogor</h3>
+                        <p>Lush mountain retreats for a refreshing getaway.</p>
+                        <div class="price-row">
+                            <div class="price">Rp950.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.88</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/DIRGO/dirgo_1.jpeg" alt="Kintamani, Bali">
+                        <div class="card-badge popular">TOP RATED</div>
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Kintamani, Bali</h3>
+                        <p>Magical nights with a direct view of Mount Batur.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.500.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.95</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/G.SKY/g_sky_1.jpeg" alt="Ciwidey, Bandung">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Ciwidey, Bandung</h3>
+                        <p>Family-friendly glamping with strawberry fields nearby.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.100.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.85</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/G.T/g_t_1.jpeg" alt="Puncak, Bogor">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Puncak, Bogor</h3>
+                        <p>A classic mountain escape with modern comforts.</p>
+                        <div class="price-row">
+                            <div class="price">Rp850.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.80</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/HABYB/habyb1.jpeg" alt="Lembang, Bandung">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Lembang, Bandung</h3>
+                        <p>Cool pine forest atmosphere with unique tent designs.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.350.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.90</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 7 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/NIDA/nida_1.jpeg" alt="Rancabali, Bandung">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Rancabali, Bandung</h3>
+                        <p>Lakeside glamping with stunning sunrise views.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.200.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.92</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 8 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/PR/pr_1.jpeg" alt="Cisarua, Bogor">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Cisarua, Bogor</h3>
+                        <p>Lush mountain retreats for a refreshing getaway.</p>
+                        <div class="price-row">
+                            <div class="price">Rp950.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.88</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Unique Stays</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Guests</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Destinations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-header">
+                <h2>Why Choose Escape Plan?</h2>
+                <p>We make finding your perfect nature getaway simple, safe, and memorable.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Verified Properties</h3>
+                    <p>Every property is personally verified by our team to ensure quality and safety standards.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>Find a lower price? We'll match it and give you an extra 10% off your booking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated support team is always here to help you before, during, and after your stay.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- More Stays Section -->
+        <section class="glamping-catalog">
+            <div class="section-header">
+                <h2>Explore More Stays</h2>
+                <a href="explore.html" class="view-all-link">View all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="grid-container">
+                <!-- Card 9 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/VERMILLION/vermillion1.JPG" alt="Kintamani, Bali">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Kintamani, Bali</h3>
+                        <p>Magical nights with a direct view of Mount Batur.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.500.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.95</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 10 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/ASA/asa2.jpeg" alt="Ciwidey, Bandung">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Ciwidey, Bandung</h3>
+                        <p>Family-friendly glamping with strawberry fields nearby.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.100.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.85</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 11 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/DC/dc_2.jpeg" alt="Puncak, Bogor">
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Puncak, Bogor</h3>
+                        <p>A classic mountain escape with modern comforts.</p>
+                        <div class="price-row">
+                            <div class="price">Rp850.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.80</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 12 -->
+                <a href="detail.html" class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/DIRGO/dirgo_2.jpeg" alt="Lembang, Bandung">
+                        <div class="card-badge new">NEW</div>
+                        <button class="card-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <h3>Lembang, Bandung</h3>
+                        <p>Cool pine forest atmosphere with unique tent designs.</p>
+                        <div class="price-row">
+                            <div class="price">Rp1.350.000 <small>/ night</small></div>
+                            <div class="rating"><i class="fas fa-star"></i> 4.90</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-logo"><img src="images/logo-putih.png" alt="Escape Plan Logo" width="200px"></h3>
+                <p class="footer-description">
+                    Experience the perfect blend of luxury and nature. 
+                    We connect you with the most beautiful glamping destinations 
+                    for your ultimate escape.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Discover</h4>
+                <ul class="footer-links">
+                    <li><a href="explore.html">All Stays</a></li>
+                    <li><a href="#">Glamping</a></li>
+                    <li><a href="#">Cabins</a></li>
+                    <li><a href="#">Treehouses</a></li>
+                    <li><a href="#">Beach Houses</a></li>
+                    <li><a href="#">Mountain Retreats</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Destinations</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Bogor</a></li>
+                    <li><a href="#">Puncak</a></li>
+                    <li><a href="#">Bandung</a></li>
+                    <li><a href="#">Yogyakarta</a></li>
+                    <li><a href="#">Bali</a></li>
+                    <li><a href="#">Lombok</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety Information</a></li>
+                    <li><a href="#">Cancellation Options</a></li>
+                    <li><a href="#">COVID-19 Response</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa" title="Visa"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                <i class="fab fa-cc-amex" title="American Express"></i>
+                <i class="fab fa-cc-paypal" title="PayPal"></i>
+            </div>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Sitemap</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Escape Plan. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="datepicker.js"></script>
+</body>
+</html>
