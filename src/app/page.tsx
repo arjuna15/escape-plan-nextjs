@@ -1,11 +1,16 @@
 "use client";
 
 import Script from "next/script";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useGlampingList } from "@/hooks/useGlamping";
+import { GlampingGrid } from "@/components/features/glamping/GlampingGrid";
 
 export default function Home() {
   const router = useRouter();
+  const { data: glampings = [], isLoading } = useGlampingList();
+  const [locationQuery, setLocationQuery] = useState("");
 
   useEffect(() => {
     const nav = document.getElementById("mainNav");
@@ -25,6 +30,10 @@ export default function Home() {
     }
   }, []);
 
+  const handleSearch = () => {
+    router.push(`/explore?location=${locationQuery}`);
+  };
+
   const locations = [
     ["Bandung", "Kota kreatif & kuliner"],
     ["Bogor", "Kebun raya & pegunungan"],
@@ -35,100 +44,6 @@ export default function Home() {
     ["Pangalengan", "Danau & perbukitan"],
     ["Garut", "Pemandian air panas"],
     ["Cianjur", "Gunung Gede area"],
-  ];
-
-  const popularCards = [
-    {
-      img: "/images/ASA/asa1.jpeg",
-      title: "Rancabali, Bandung",
-      desc: "Lakeside glamping with stunning sunrise views.",
-      price: "Rp1.200.000",
-      rating: "4.92",
-      badge: "NEW",
-    },
-    {
-      img: "/images/DC/dc_1.jpeg",
-      title: "Cisarua, Bogor",
-      desc: "Lush mountain retreats for a refreshing getaway.",
-      price: "Rp950.000",
-      rating: "4.88",
-    },
-    {
-      img: "/images/DIRGO/dirgo_1.jpeg",
-      title: "Kintamani, Bali",
-      desc: "Magical nights with a direct view of Mount Batur.",
-      price: "Rp1.500.000",
-      rating: "4.95",
-      badge: "TOP RATED",
-      badgeClass: "popular",
-    },
-    {
-      img: "/images/G.SKY/g_sky_1.jpeg",
-      title: "Ciwidey, Bandung",
-      desc: "Family-friendly glamping with strawberry fields nearby.",
-      price: "Rp1.100.000",
-      rating: "4.85",
-    },
-    {
-      img: "/images/G.T/g_t_1.jpeg",
-      title: "Puncak, Bogor",
-      desc: "A classic mountain escape with modern comforts.",
-      price: "Rp850.000",
-      rating: "4.80",
-    },
-    {
-      img: "/images/HABYB/habyb1.jpeg",
-      title: "Lembang, Bandung",
-      desc: "Cool pine forest atmosphere with unique tent designs.",
-      price: "Rp1.350.000",
-      rating: "4.90",
-    },
-    {
-      img: "/images/NIDA/nida_1.jpeg",
-      title: "Rancabali, Bandung",
-      desc: "Lakeside glamping with stunning sunrise views.",
-      price: "Rp1.200.000",
-      rating: "4.92",
-    },
-    {
-      img: "/images/PR/pr_1.jpeg",
-      title: "Cisarua, Bogor",
-      desc: "Lush mountain retreats for a refreshing getaway.",
-      price: "Rp950.000",
-      rating: "4.88",
-    },
-  ];
-
-  const moreCards = [
-    {
-      img: "/images/VERMILLION/vermillion1.JPG",
-      title: "Kintamani, Bali",
-      desc: "Magical nights with a direct view of Mount Batur.",
-      price: "Rp1.500.000",
-      rating: "4.95",
-    },
-    {
-      img: "/images/ASA/asa2.jpeg",
-      title: "Ciwidey, Bandung",
-      desc: "Family-friendly glamping with strawberry fields nearby.",
-      price: "Rp1.100.000",
-      rating: "4.85",
-    },
-    {
-      img: "/images/DC/dc_2.jpeg",
-      title: "Puncak, Bogor",
-      desc: "A classic mountain escape with modern comforts.",
-      price: "Rp850.000",
-      rating: "4.80",
-    },
-    {
-      img: "/images/DIRGO/dirgo_2.jpeg",
-      title: "Lembang, Bandung",
-      desc: "Cool pine forest atmosphere with unique tent designs.",
-      price: "Rp1.350.000",
-      rating: "4.90",
-      badge: "NEW",
-    },
   ];
 
   return (
@@ -143,16 +58,18 @@ export default function Home() {
           </a>
 
           <div className="nav-menu">
-            <a href="/" className="active">
+            <a href="/explore" className="active">
               Stays
             </a>
             <a href="#">Experiences</a>
             <a href="#" className="nav-host-btn">
               Become a host
             </a>
-            <button className="profile-btn" aria-label="User menu">
-              <i className="fas fa-user-circle"></i>
-            </button>
+            <Link href="/profile">
+              <button className="profile-btn" aria-label="User menu">
+                <i className="fas fa-user-circle"></i>
+              </button>
+            </Link>
           </div>
 
           <button className="menu-toggle" aria-label="Toggle menu">
@@ -170,7 +87,7 @@ export default function Home() {
               <a href="#">Contact Us</a>
               <a href="#">Become a host</a>
             </div>
-            <a href="#" className="btn-primary">
+            <a href="/login" className="btn-primary">
               Sign In
             </a>
           </div>
@@ -194,6 +111,8 @@ export default function Home() {
                     id="location"
                     placeholder="Search destinations"
                     autoComplete="off"
+                    value={locationQuery}
+                    onChange={(e) => setLocationQuery(e.target.value)}
                   />
                   <div
                     className="location-panel"
@@ -211,6 +130,7 @@ export default function Home() {
                           className="location-option"
                           data-value={name}
                           role="option"
+                          onClick={() => setLocationQuery(name)}
                         >
                           <span className="loc-icon">
                             <i className="fas fa-map-marker-alt"></i>
@@ -239,7 +159,7 @@ export default function Home() {
                 </div>
                 <button
                   className="search-button"
-                  onClick={() => router.push("/explore")}
+                  onClick={handleSearch}
                 >
                   <i className="fas fa-search"></i>
                   <span>Search</span>
@@ -276,42 +196,9 @@ export default function Home() {
                 View all <i className="fas fa-arrow-right"></i>
               </a>
             </div>
-            <div className="grid-container">
-              {popularCards.map((card) => (
-                <a key={card.title} href="/detail" className="card">
-                  <div className="card-img-wrapper">
-                    <img src={card.img} alt={card.title} />
-                    {card.badge && (
-                      <div
-                        className={`card-badge ${
-                          card.badgeClass ? card.badgeClass : "new"
-                        }`}
-                      >
-                        {card.badge}
-                      </div>
-                    )}
-                    <button
-                      className="card-wishlist"
-                      aria-label="Add to wishlist"
-                    >
-                      <i className="far fa-heart"></i>
-                    </button>
-                  </div>
-                  <div className="card-body">
-                    <h3>{card.title}</h3>
-                    <p>{card.desc}</p>
-                    <div className="price-row">
-                      <div className="price">
-                        {card.price} <small>/ night</small>
-                      </div>
-                      <div className="rating">
-                        <i className="fas fa-star"></i> {card.rating}
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
+            
+            <GlampingGrid items={glampings.slice(0, 4)} isLoading={isLoading} />
+            
           </section>
 
           <section className="stats-section">
@@ -374,36 +261,9 @@ export default function Home() {
                 View all <i className="fas fa-arrow-right"></i>
               </a>
             </div>
-            <div className="grid-container">
-              {moreCards.map((card) => (
-                <a key={card.title} href="/detail" className="card">
-                  <div className="card-img-wrapper">
-                    <img src={card.img} alt={card.title} />
-                    {card.badge && (
-                      <div className="card-badge new">{card.badge}</div>
-                    )}
-                    <button
-                      className="card-wishlist"
-                      aria-label="Add to wishlist"
-                    >
-                      <i className="far fa-heart"></i>
-                    </button>
-                  </div>
-                  <div className="card-body">
-                    <h3>{card.title}</h3>
-                    <p>{card.desc}</p>
-                    <div className="price-row">
-                      <div className="price">
-                        {card.price} <small>/ night</small>
-                      </div>
-                      <div className="rating">
-                        <i className="fas fa-star"></i> {card.rating}
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
+            
+             <GlampingGrid items={glampings.slice(4)} isLoading={isLoading} />
+
           </section>
         </main>
 

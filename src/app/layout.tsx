@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import QueryProvider from "@/lib/react-query/QueryProvider";
 
 export const metadata: Metadata = {
   title: "Escape Plan | Nature First OTA",
@@ -27,7 +28,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
+        <QueryProvider>
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );
