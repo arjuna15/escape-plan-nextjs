@@ -9,45 +9,51 @@ export default function AuthLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2">
-      {/* Left: Visuals */}
-      <div className="hidden lg:block relative bg-muted text-white">
-        <div className="absolute inset-0 bg-zinc-900/20" />
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-zinc-950 text-white">
+      {/* Left: Visuals (Branding/Quote) */}
+      <div className="hidden lg:flex relative flex-col justify-center items-center text-center p-10 bg-zinc-900 border-r border-zinc-800 overflow-hidden">
+        {/* Dark Forest Background */}
+        <div className="absolute inset-0 bg-zinc-900/60 z-10" /> {/* Dark overlay */}
         <Image 
             src="/images/hero-background.jpg" 
             alt="Authentication Background" 
             fill 
-            className="object-cover absolute inset-0 -z-10"
+            className="object-cover absolute inset-0 -z-0 grayscale-[30%]"
             priority
         />
-        <div className="relative z-20 flex items-center p-10 h-full">
-            <div className="space-y-4">
-                <Link href="/" className="flex items-center gap-2">
-                     <Image src="/images/logo-putih.png" alt="Logo" width={150} height={50} className="w-auto h-12" />
-                </Link>
-                <blockquote className="space-y-2">
-                    <p className="text-lg">
-                    &ldquo;The mountains are calling and I must go.&rdquo;
-                    </p>
-                    <footer className="text-sm">John Muir</footer>
-                </blockquote>
-            </div>
+        
+        {/* Content Centered */}
+        <div className="relative z-20 max-w-md space-y-8 backdrop-blur-sm bg-white/5 p-8 rounded-2xl border border-white/10 shadow-2xl">
+            <Link href="/" className="flex justify-center">
+                 <Image src="/images/logo-putih.png" alt="Escape Plan Logo" width={180} height={60} className="w-auto h-16" />
+            </Link>
+            <blockquote className="space-y-4">
+                <p className="text-2xl font-serif italic leading-relaxed text-zinc-100">
+                &ldquo;The mountains are calling and I must go.&rdquo;
+                </p>
+                <footer className="text-sm font-medium tracking-widest text-zinc-400 uppercase">
+                  — John Muir
+                </footer>
+            </blockquote>
         </div>
       </div>
 
-      {/* Right: Form */}
-      <div className="p-8 flex items-center justify-center relative">
+      {/* Right: Form Area */}
+      <div className="flex flex-col items-center justify-center p-8 relative bg-zinc-950">
+        {/* Back Button */}
         <Button 
             variant="ghost" 
             asChild 
-            className="absolute top-4 left-4 md:top-8 md:left-8"
+            className="absolute top-8 left-8 text-zinc-400 hover:text-white hover:bg-zinc-800"
         >
             <Link href="/">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Home
             </Link>
         </Button>
-        <div className="mx-auto w-full max-w-[350px] space-y-6">
+
+        {/* Form Container */}
+        <div className="w-full max-w-[400px] space-y-6">
             {children}
         </div>
       </div>

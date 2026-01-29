@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { Loader2 } from "lucide-react"
+import { AxiosError } from "axios"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -19,6 +20,13 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import axiosClient from "@/lib/axios"
+import { User } from "@/types/api"
+
+interface LoginResponse {
+  message: string;
+  user: User;
+  token: string;
+}
 
 const formSchema = z.object({
   email: z.string().email({
@@ -47,21 +55,36 @@ export default function LoginPage() {
     setError(null)
 
     try {
-      // 1. Get CSRF Cookie
+      // 1. Get CSRF Cookie (Optional for API Token auth but good for Sanctum Cookie fallback)
       await axiosClient.get("/sanctum/csrf-cookie")
 
       // 2. Attempt Login
-      await axiosClient.post("/login", values)
+      const { data } = await axiosClient.post<LoginResponse>("/api/login", values)
 
-      // 3. Redirect on success
-      router.push("/explore") 
+      // 3. Store Token
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+      }
+
+      // 4. Redirect based on Role (using user data from response)
+      const user = data.user;
+      if (user.role === 'admin') {
+          router.push("/admin/dashboard");
+      } else if (user.role === 'partner') {
+          router.push("/partner/dashboard");
+      } else {
+          router.push("/explore");
+      }
+      
       router.refresh()
-    } catch (err: any) {
-      if (err.response?.status === 422) {
+    } catch (err: unknown) {
+      const error = err as AxiosError<{ message: string }>;
+      if (error.response?.status === 422) {
          // Validation error from backend
-         form.setError("email", { message: err.response.data.message || "Invalid credentials" })
+         form.setError("email", { message: error.response.data.message || "Invalid credentials" })
       } else {
          setError("Something went wrong. Please try again.")
+         console.error(err);
       }
     } finally {
       setIsLoading(false)
@@ -70,27 +93,31 @@ export default function LoginPage() {
 
   return (
     <>
-      <div className="flex flex-col space-y-2 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">
+      <div className="flex flex-col space-y-2 text-center mb-8">
+        <h1 className="text-3xl font-bold tracking-tight text-white">
           Welcome back
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-zinc-400">
           Enter your email to sign in to your account
         </p>
       </div>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
           <FormField
             control={form.control}
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel className="text-zinc-300">Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="name@example.com" {...field} />
+                  <Input 
+                    placeholder="name@example.com" 
+                    {...field} 
+                    className="h-11 bg-zinc-900 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:ring-emerald-600 focus-visible:border-emerald-600 transition-all duration-200" 
+                  />
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="text-red-400" />
               </FormItem>
             )}
           />
@@ -99,30 +126,35 @@ export default function LoginPage() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <FormLabel className="text-zinc-300">Password</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="••••••••" {...field} />
+                  <Input 
+                    type="password" 
+                    placeholder="••••••••" 
+                    {...field} 
+                    className="h-11 bg-zinc-900 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:ring-emerald-600 focus-visible:border-emerald-600 transition-all duration-200" 
+                  />
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="text-red-400" />
               </FormItem>
             )}
           />
           
-          {error && <p className="text-sm text-red-500 font-medium">{error}</p>}
+          {error && <p className="text-sm text-red-400 font-medium">{error}</p>}
 
-          <Button className="w-full" type="submit" disabled={isLoading}>
+          <Button className="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-colors" type="submit" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Sign In with Email
           </Button>
         </form>
       </Form>
       
-      <div className="relative">
+      <div className="relative my-8">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t" />
+          <span className="w-full border-t border-zinc-800" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-background px-2 text-muted-foreground">
+          <span className="bg-zinc-950 px-2 text-zinc-500">
             Or continue with
           </span>
         </div>
@@ -132,7 +164,7 @@ export default function LoginPage() {
         variant="outline" 
         type="button" 
         disabled={isLoading} 
-        className="w-full"
+        className="w-full h-11 bg-white hover:bg-zinc-100 text-zinc-900 border-transparent font-medium"
         onClick={() => window.location.href = `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/google/redirect`}
       >
          {/* Google Icon SVG */}
@@ -157,11 +189,11 @@ export default function LoginPage() {
         Google
       </Button>
 
-      <p className="px-8 text-center text-sm text-muted-foreground">
+      <p className="px-8 text-center text-sm text-zinc-400 mt-8">
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
-          className="underline underline-offset-4 hover:text-primary"
+          className="underline underline-offset-4 hover:text-emerald-500 text-zinc-300 transition-colors"
         >
           Sign Up
         </Link>

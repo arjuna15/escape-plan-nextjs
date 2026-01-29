@@ -18,7 +18,15 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import axiosClient from "@/lib/axios"
+import { User } from "@/types/api"
+
+interface RegisterResponse {
+  message: string;
+  user: User;
+  token: string;
+}
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -31,6 +39,9 @@ const formSchema = z.object({
     message: "Password must be at least 8 characters.",
   }),
   password_confirmation: z.string(),
+  role: z.enum(["customer", "partner"], {
+    required_error: "You need to select a role.",
+  }),
 }).refine((data) => data.password === data.password_confirmation, {
   message: "Passwords don't match",
   path: ["password_confirmation"],
@@ -48,6 +59,7 @@ export default function RegisterPage() {
       email: "",
       password: "",
       password_confirmation: "",
+      role: "customer",
     },
   })
 
@@ -60,11 +72,23 @@ export default function RegisterPage() {
       await axiosClient.get("/sanctum/csrf-cookie")
 
       // 2. Attempt Register
-      await axiosClient.post("/register", values)
+      const { data } = await axiosClient.post<RegisterResponse>("/api/register", values)
 
-      // 3. Redirect on success
-      // Usually register logs the user in automatically in Laravel/Breeze/Sanctum
-      router.push("/explore") 
+      // 3. Store Token
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+      }
+
+      // 4. Redirect on success
+      const user = data.user;
+      if (user.role === 'admin') {
+          router.push("/admin/dashboard");
+      } else if (user.role === 'partner') {
+          router.push("/partner/dashboard");
+      } else {
+          router.push("/explore");
+      }
+      
       router.refresh()
     } catch (err: any) {
       if (err.response?.status === 422) {
@@ -85,11 +109,11 @@ export default function RegisterPage() {
 
   return (
     <>
-      <div className="flex flex-col space-y-2 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">
+      <div className="flex flex-col space-y-2 text-center mb-8">
+        <h1 className="text-3xl font-bold tracking-tight text-white">
           Create an account
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-zinc-400">
           Enter your email below to create your account
         </p>
       </div>
@@ -101,11 +125,11 @@ export default function RegisterPage() {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Full Name</FormLabel>
+                <FormLabel className="text-zinc-300">Full Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="John Doe" {...field} />
+                  <Input placeholder="John Doe" {...field} className="h-11 bg-zinc-900 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:ring-emerald-600 focus-visible:border-emerald-600 transition-all duration-200" />
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="text-red-400" />
               </FormItem>
             )}
           />
@@ -114,11 +138,11 @@ export default function RegisterPage() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel className="text-zinc-300">Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="name@example.com" {...field} />
+                  <Input placeholder="name@example.com" {...field} className="h-11 bg-zinc-900 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:ring-emerald-600 focus-visible:border-emerald-600 transition-all duration-200" />
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="text-red-400" />
               </FormItem>
             )}
           />
@@ -127,11 +151,11 @@ export default function RegisterPage() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <FormLabel className="text-zinc-300">Password</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="••••••••" {...field} />
+                  <Input type="password" placeholder="••••••••" {...field} className="h-11 bg-zinc-900 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:ring-emerald-600 focus-visible:border-emerald-600 transition-all duration-200" />
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="text-red-400" />
               </FormItem>
             )}
           />
@@ -140,29 +164,64 @@ export default function RegisterPage() {
             name="password_confirmation"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Confirm Password</FormLabel>
+                <FormLabel className="text-zinc-300">Confirm Password</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="••••••••" {...field} />
+                  <Input type="password" placeholder="••••••••" {...field} className="h-11 bg-zinc-900 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:ring-emerald-600 focus-visible:border-emerald-600 transition-all duration-200" />
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="text-red-400" />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="role"
+            render={({ field }) => (
+              <FormItem className="space-y-3">
+                <FormLabel className="text-zinc-300">I want to join as...</FormLabel>
+                <FormControl>
+                  <RadioGroup
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
+                    className="flex flex-col space-y-1"
+                  >
+                    <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border border-zinc-800 p-3 hover:bg-zinc-900 transition-colors cursor-pointer">
+                      <FormControl>
+                        <RadioGroupItem value="customer" className="border-zinc-500 text-emerald-600" />
+                      </FormControl>
+                      <FormLabel className="font-normal text-zinc-300 cursor-pointer flex-1">
+                        Guest (I want to book glampings)
+                      </FormLabel>
+                    </FormItem>
+                    <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border border-zinc-800 p-3 hover:bg-zinc-900 transition-colors cursor-pointer">
+                      <FormControl>
+                        <RadioGroupItem value="partner" className="border-zinc-500 text-emerald-600" />
+                      </FormControl>
+                      <FormLabel className="font-normal text-zinc-300 cursor-pointer flex-1">
+                        Partner (I own a glamping site)
+                      </FormLabel>
+                    </FormItem>
+                  </RadioGroup>
+                </FormControl>
+                <FormMessage className="text-red-400" />
               </FormItem>
             )}
           />
           
-          {error && <p className="text-sm text-red-500 font-medium">{error}</p>}
+          {error && <p className="text-sm text-red-400 font-medium">{error}</p>}
 
-          <Button className="w-full" type="submit" disabled={isLoading}>
+          <Button className="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-colors" type="submit" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Sign Up with Email
           </Button>
         </form>
       </Form>
       
-      <p className="px-8 text-center text-sm text-muted-foreground">
+      <p className="px-8 text-center text-sm text-zinc-400 mt-8">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="underline underline-offset-4 hover:text-primary"
+          className="underline underline-offset-4 hover:text-emerald-500 text-zinc-300 transition-colors"
         >
           Sign In
         </Link>

@@ -46,3 +46,30 @@ export interface BlockedDate {
     date: string; // YYYY-MM-DD
     reason?: string;
 }
+
+// Admin & Payout Types
+
+export interface DashboardStats {
+    total_revenue: number;
+    active_users: number;
+    pending_approvals: number;
+    recent_bookings: Booking[];
+}
+
+export interface AdminGlamping extends Glamping {
+    status: 'active' | 'pending' | 'rejected';
+    rejection_reason?: string;
+    submitted_at: string;
+    partner_name: string;
+}
+
+export interface PayoutRequest {
+    id: number;
+    partner_id: number;
+    partner_name: string;
+    bank_name: string;
+    account_number: string;
+    amount: number;
+    requested_at: string;
+    status: 'pending' | 'processed';
+}
